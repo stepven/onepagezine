@@ -1,0 +1,618 @@
+/* Open Runde: the interface font. */
+/* The interface's font, cut down to Latin; the full files are in OpenRunde-1.0.1. Rename a file when changing it, so cached copies aren't used. */
+@font-face { font-family: 'Open Runde'; src: url('/fonts/OpenRunde-Regular-Latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Open Runde'; src: url('/fonts/OpenRunde-Medium-Latin.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Open Runde'; src: url('/fonts/OpenRunde-Bold-Latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+/* The sample book's font (OFL, see public/licenses.txt), so opening the app doesn't call Google Fonts. Only the characters in BUNDLED_CHARACTERS (googleFonts.ts). */
+@font-face { font-family: 'Nunito'; src: url('/fonts/Nunito-Latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+
+/*
+ * The whole interface is built from these tokens and nothing else.
+ * Lines, hover fills, tints and scrims are mixes of the six colours.
+ */
+:root {
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Type: labels and captions, body and controls, titles */
+  --text-sm: 0.75rem;
+  --text-md: 0.875rem;
+  --text-lg: 1.125rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Colour: every pair below passes WCAG AA 4.5:1 against surface and paper */
+  --color-surface: oklch(97.315% 0.00011 271.152);
+  --color-paper: oklch(100% 0.00011 271.152);
+  --color-ink: oklch(0.22 0.006 286);
+  --color-muted: oklch(46.718% 0.00697 264.557);
+  --color-accent: oklch(0.52 0.16 258);
+  --color-danger: oklch(0.52 0.2 27);
+
+  /* Derived from the colours above */
+  --line: color-mix(in oklch, var(--color-ink) 16%, transparent);
+  /* The hairline every button gets: #25383B at 10%. */
+  --stroke-button: rgb(37 56 59 / 0.1);
+  --fill-hover: color-mix(in oklch, var(--color-ink) 6%, transparent);
+  --fill-inset: color-mix(in oklch, var(--color-ink) 7%, var(--color-paper));
+  --accent-soft: color-mix(in srgb, var(--color-accent) 14%, var(--color-paper)); /* sRGB: an OKLCH mix swings the hue through green. */
+  --danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-paper));
+  --accent-strong: color-mix(in srgb, var(--color-accent) 34%, var(--color-paper));
+  --shadow-raised: 0 1px 2px color-mix(in oklch, var(--color-ink) 12%, transparent), 0 8px 24px color-mix(in oklch, var(--color-ink) 10%, transparent);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  /* Buttons and inputs: squircles where the browser has corner-shape, plain rounded corners elsewhere. */
+  --radius-control: 10px;
+  --radius-control-small: 8px;
+
+  font-family: 'Open Runde', system-ui, sans-serif;
+  font-size: 16px;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* A squircle's corner bends later than a circle's, so it needs a larger radius to look as soft. */
+@supports (corner-shape: squircle) {
+  :root { --radius-control: 14px; --radius-control-small: 11px; }
+  .button, .help-button, .cell-remove, .tile-bar-image, .tile-bar-chip, .panel-select, .tile-size,
+  .scrub-number, .tile-segmented, .tile-segmented button, .padding-box input, .panel-icon-button, .tile-color, .tile-color input, .tile-color input::-webkit-color-swatch, .font-search { corner-shape: squircle; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+p, h1, h2, h3, ol { margin: 0; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.app { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100svh; } /* minmax: a wide editor bar scrolls instead of widening the page. */
+
+/* Shown instead of the app when the browser has no WebGL. */
+.unavailable { display: grid; align-content: center; justify-items: center; gap: var(--space-2); min-height: 100svh; padding: var(--space-5); text-align: center; text-wrap: balance; }
+.unavailable h1 { font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.unavailable p { max-width: 44ch; color: var(--color-muted); }
+
+/* ---- Header: help on the left, the actions on the right ---- */
+
+.app-header {
+  position: relative; z-index: 1; /* Over the stage, so the editor's backdrop doesn't cut off shadows. */
+  display: flex; align-items: center; gap: var(--space-3); min-width: 0;
+  padding: var(--space-4) var(--space-5) 0; font-size: var(--text-md);
+}
+.app-actions { margin-inline-start: auto; }
+.app-actions, .tile-bar {
+  display: flex; align-items: center; gap: var(--space-2); flex: none; height: 52px; padding: var(--space-2);
+  border-radius: var(--radius-lg); background: var(--color-paper); box-shadow: var(--shadow-raised);
+}
+
+/* Wide enough for either label, so switching views doesn't resize the toolbar. */
+.view-toggle { min-width: 136px; }
+
+/* ---- Buttons: one shape, one press, three weights ---- */
+
+.button, .help-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 36px; padding: 0 var(--space-4); border: 0.5px solid var(--stroke-button); border-radius: var(--radius-control);
+  background: transparent; font-size: var(--text-md); font-weight: var(--weight-medium); white-space: nowrap;
+  cursor: pointer; transition-property: background-color, border-color, scale; transition-duration: 120ms; transition-timing-function: ease-out;
+}
+.button:hover:not(:disabled), .help-button:hover { background: var(--fill-hover); }
+.button:active:not(:disabled), .help-button:active { scale: 0.96; }
+.button:disabled { opacity: 0.4; cursor: default; }
+.button-primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.button-primary:hover:not(:disabled) { background: color-mix(in oklch, var(--color-ink) 86%, var(--color-paper)); }
+.button.button-icon, .help-button { width: 36px; padding: 0; }
+/* Two labels in one spot; the one that doesn't apply is aria-hidden. */
+.button-swap { display: inline-grid; }
+.button-swap > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
+.button-swap > span, .button-swap svg { transition-property: opacity, filter, scale; transition-duration: 200ms; transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+.button-swap > span[aria-hidden='true'] { opacity: 0; filter: blur(4px); }
+.button-swap > span[aria-hidden='true'] svg { scale: 0.25; }
+.help-button { background: var(--color-paper); box-shadow: var(--shadow-raised); }
+
+/* ---- How it works ---- */
+
+.how-it-works {
+  position: fixed; inset: auto; top: 60px; left: var(--space-5); margin: 0;
+  width: min(440px, calc(100vw - var(--space-5) * 2)); padding: var(--space-4);
+  max-height: calc(100dvh - 60px - var(--space-4)); overflow-y: auto; /* Scrolls on short screens. */
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-raised);
+  transform-origin: var(--space-4) calc(var(--space-2) * -1);
+  transition: opacity 160ms ease-out, scale 160ms ease-out, display 160ms allow-discrete, overlay 160ms allow-discrete;
+}
+.how-it-works:not(:popover-open) { opacity: 0; scale: 0.96; }
+@starting-style { .how-it-works:popover-open { opacity: 0; scale: 0.96; } }
+.how-it-works h2 { font-size: var(--text-md); font-weight: var(--weight-bold); margin-bottom: var(--space-3); }
+/* Captions take turns in one spot; HowItWorks.tsx times them to the picture. */
+.how-it-works ol { list-style: none; padding: 0; margin-top: var(--space-3); display: grid; }
+.how-it-works li { grid-area: 1 / 1; display: flex; align-items: start; gap: var(--space-2); font-size: var(--text-sm); text-wrap: pretty; animation: 0s ease-out infinite; }
+.how-it-works li p { color: var(--color-muted); }
+.how-it-works strong { font-weight: var(--weight-medium); }
+.how-it-works-step {
+  display: grid; place-items: center; flex: none; width: var(--space-4); height: var(--space-4); border-radius: 999px;
+  background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.how-it-works-picture { border-radius: var(--radius-md); overflow: hidden; }
+.how-it-works-picture svg { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  /* A still of the printed sheet with its size, and every step listed. */
+  .how-it-works-picture svg * { animation-delay: -8.5s; animation-play-state: paused; }
+  .how-it-works ol { gap: var(--space-2); }
+  .how-it-works li { grid-area: auto; animation: none !important; } /* The names are set inline. */
+}
+
+/* ---- Stage ---- */
+
+.stage {
+  position: relative; min-height: 0; overflow-x: clip; /* Sideways only: shadows can run past the bottom. */
+  touch-action: pinch-zoom; user-select: none; cursor: grab;
+}
+.stage:active { cursor: grabbing; }
+.stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  transition: opacity 160ms ease-out;
+}
+/* The last frame of the book, fading out over the sheet (see editSheet). */
+.stage-still { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* HTML hit targets and labels laid exactly over the flat 3D sheet (2 x 4 page-heights). */
+.sheet-overlay {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: calc(var(--pixels-per-sheet-unit) * 2px);
+  height: calc(var(--pixels-per-sheet-unit) * var(--sheet-height) * 1px);
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr);
+  transition: opacity 180ms ease-out;
+}
+/* Centred just under the sheet. Outside the overlay, so it stays usable while the sheet flips. */
+.sheet-flip {
+  position: absolute; left: 50%; translate: -50% 0;
+  top: calc(50% + var(--pixels-per-sheet-unit) * var(--sheet-height) * 0.5px + var(--space-4));
+}
+.sheet-overlay[data-at-rest='false'] { opacity: 0; pointer-events: none; transition-duration: 60ms; }
+
+.cell { position: relative; min-width: 0; min-height: 0; container-type: inline-size; }
+.cell-target {
+  position: absolute; inset: 0; width: 100%; padding: 0; border: 0;
+  background: transparent; cursor: pointer; border-radius: 0;
+  transition: background-color 120ms ease-out;
+}
+.cell-target:focus-visible { outline-offset: -3px; }
+.cell-target[data-quiet-focus]:focus-visible { outline: none; }
+.cell[data-filled='false'] .cell-target:hover { background: var(--fill-hover); }
+.cell[data-file-over='true'] .cell-target { background: var(--fill-hover); outline: 2px dashed var(--color-ink); outline-offset: -2px; }
+
+.cell-empty {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+  color: var(--color-muted); font-size: var(--text-sm);
+  opacity: 0; transition: opacity 120ms ease-out;
+}
+/* Empty pages stay blank until pointed at, focused or dragged over; touch screens can't hover, so they always show it. */
+.cell:hover .cell-empty, .cell-target:focus-visible .cell-empty, .cell[data-file-over='true'] .cell-empty { opacity: 1; }
+@media (hover: none) { .cell-empty { opacity: 1; } }
+/* Filled pages show their number quietly, at full strength only on hover or focus. */
+.cell-chip {
+  position: absolute; top: var(--space-2); left: var(--space-2); padding: 2px var(--space-2); border-radius: 999px;
+  background: var(--color-paper); color: var(--color-ink);
+  font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.4;
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--color-ink) 20%, transparent);
+  max-width: calc(100% - var(--space-2)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  opacity: 0.88; transition: opacity 120ms ease-out;
+}
+.cell:hover .cell-chip, .cell-target:focus-visible .cell-chip { opacity: 1; }
+.cell-remove {
+  position: absolute; top: var(--space-1); right: var(--space-1); width: 28px; height: 28px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: var(--radius-control-small);
+  background: var(--color-paper); box-shadow: inset 0 0 0 0.5px var(--stroke-button), 0 1px 2px color-mix(in oklch, var(--color-ink) 20%, transparent);
+  cursor: pointer; opacity: 0; transition-property: opacity, scale; transition-duration: 120ms; transition-timing-function: ease-out;
+}
+.cell-remove::before { content: ''; position: absolute; inset: -6px; } /* 40px hit area. */
+.cell:hover .cell-remove, .cell-remove:focus-visible { opacity: 1; }
+.cell-remove:active { scale: 0.96; }
+@media (hover: none) { .cell-remove { opacity: 1; } }
+/* Too small for both (a phone on its side): the label stays, and pages are cleared from the editor or the menu. */
+@container (max-width: 120px) {
+  .cell-remove { display: none; }
+  .cell-chip { top: 2px; left: 2px; max-width: calc(100% - 2px); padding: 0 2px; border-radius: var(--space-1); }
+}
+
+/* ---- Tile editor ---- */
+
+/* Covers the stage. The tile area lines up with the 3D tile; the controls are in the footer's bar. */
+.tile-editor {
+  position: absolute; inset: 0; display: grid; background: var(--color-surface);
+  cursor: default;
+}
+.tile-editor-workspace { position: relative; overflow-x: clip; display: grid; place-items: center; min-width: 0; min-height: 0; }
+/* The strip of every page; the track is one page in size, and the strip slides inside it. */
+.tile-strip-track {
+  position: relative;
+  /* Where the text panel would cover the page, the page sits further left. Always, so it never moves under the pointer. */
+  translate: calc(-1 * clamp(0px, 50% + 304px - 50vw, max(0px, 50vw - 50% - var(--space-4)))) 0;
+}
+.tile-editor[data-morphing] .tile-editor-workspace { overflow: visible; }
+.tile-strip { position: absolute; top: 0; left: 0; display: flex; transition: translate 420ms cubic-bezier(0.2, 0, 0, 1); }
+.tile-strip-slot { position: relative; flex: none; transform-origin: 0 0; background: var(--color-paper); box-shadow: var(--shadow-raised); }
+/* Fades the other pages into the backdrop, but not their labels. */
+.tile-strip-slot::after { content: ''; position: absolute; inset: 0; background: var(--color-surface); opacity: 0.6; pointer-events: none; transition: opacity 420ms ease-out; }
+.tile-strip-slot[data-current='true']::after { opacity: 0; }
+.tile-strip-slot[data-file-over='true'] { outline: 2px dashed var(--color-ink); outline-offset: 2px; }
+.tile-strip-label { position: absolute; bottom: calc(100% + var(--space-2)); left: 0; color: var(--color-muted); font-size: var(--text-md); font-weight: var(--weight-medium); white-space: nowrap; }
+.tile-strip-slot[data-current='true'] .tile-strip-label { color: var(--color-ink); }
+.tile-strip-neighbour { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.tile-strip-neighbour canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tile-editor-tile { position: relative; touch-action: pinch-zoom; }
+.tile-editor-tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.tile-padding-guide { position: absolute; outline: 1px dashed color-mix(in oklch, var(--color-ink) 50%, transparent); pointer-events: none; }
+.tile-snap-guide { position: absolute; background: var(--color-ink); box-shadow: 0 0 0 1px var(--color-paper); pointer-events: none; }
+.tile-snap-guide[data-axis='vertical'] { top: calc(var(--space-3) * -1); bottom: calc(var(--space-3) * -1); width: 1px; translate: -0.5px 0; }
+.tile-snap-guide[data-axis='horizontal'] { left: calc(var(--space-3) * -1); right: calc(var(--space-3) * -1); height: 1px; translate: 0 -0.5px; }
+
+/* Accent means keyboard focus and nothing else; selection is ink with a paper halo so it shows on any photo. */
+.tile-element { position: absolute; cursor: move; }
+.tile-element:focus { outline: none; }
+.tile-element:hover { outline: 1px solid color-mix(in oklch, var(--color-ink) 50%, transparent); }
+.tile-element[data-selected='true'] { outline: 2px solid var(--color-ink); box-shadow: 0 0 0 3px var(--color-paper); }
+.tile-element[data-cropping='true'] { outline: 2px dashed var(--color-ink); cursor: grab; }
+.tile-element:focus-visible { box-shadow: 0 0 0 4px var(--color-paper), 0 0 0 7px var(--color-accent); } /* A ring outside the selection outline, so both show. */
+.tile-element[data-cropping='true']:active { cursor: grabbing; }
+.tile-handle {
+  position: absolute; width: 10px; height: 10px; translate: -50% -50%; border-radius: 2px;
+  background: var(--color-paper); border: 1.5px solid var(--color-ink);
+}
+.tile-handle::before { content: ''; position: absolute; inset: -10px; } /* Bigger hit area than it looks. */
+.tile-handle[data-handle='nw'] { left: 0; top: 0; cursor: nwse-resize; }
+.tile-handle[data-handle='ne'] { left: 100%; top: 0; cursor: nesw-resize; }
+.tile-handle[data-handle='sw'] { left: 0; top: 100%; cursor: nesw-resize; }
+.tile-handle[data-handle='se'] { left: 100%; top: 100%; cursor: nwse-resize; }
+.tile-handle[data-handle='w'] { left: 0; top: 50%; height: 18px; cursor: ew-resize; }
+.tile-handle[data-handle='e'] { left: 100%; top: 50%; height: 18px; cursor: ew-resize; }
+.tile-text-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0;
+  background: transparent; resize: none; overflow: hidden; outline: none; cursor: text; transform-origin: 0 0;
+}
+
+/* ---- Editor bar and its popovers ---- */
+
+.tile-bar { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tile-bar:focus { outline: none; }
+.tile-bar > * { flex: none; }
+.tile-bar-divider { width: 1px; height: 20px; background: var(--line); }
+.tile-bar-image {
+  display: grid; place-items: center; width: 48px; height: 36px; padding: 0; overflow: hidden;
+  border: 0; border-radius: var(--radius-control); background: var(--fill-inset); color: var(--color-ink); cursor: pointer;
+  transition: scale 120ms ease-out;
+}
+.tile-bar-image:active { scale: 0.96; }
+.tile-bar-image { position: relative; }
+/* With no photo it's just the icon and the hairline; hover still darkens it. */
+.tile-bar-image[data-empty='true'] { background: transparent; }
+/* The button clips the photo to its own shape; on top, in the same shape, sit the hairline and the hover shade. */
+.tile-bar-image img { width: 100%; height: 100%; object-fit: cover; }
+.tile-bar-image::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 0.5px var(--stroke-button); transition: background-color 120ms ease-out;
+}
+.tile-bar-image:hover::after, .tile-bar:has(~ [data-menu='image']:popover-open) .tile-bar-image::after { background: color-mix(in oklch, var(--color-ink) 22%, transparent); }
+.tile-bar-image[data-empty='true']:hover::after { background: var(--fill-hover); }
+/* Value chips share one look: inset fill, ink text, figures that don't jitter as they change. */
+.tile-bar-chip, .tile-size, .scrub-number, .tile-color {
+  height: 36px; border-radius: var(--radius-control); background: var(--fill-inset); color: var(--color-ink);
+  font-size: var(--text-md); font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 0.5px var(--stroke-button);
+}
+.tile-bar-chip [data-empty='true'] { color: var(--color-muted); } /* All zero: the values read as a placeholder. */
+.tile-bar-chip {
+  display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-2) var(--space-3); border: 0;
+  cursor: ew-resize; user-select: none; touch-action: none; /* Drags sideways like the corner field; a click opens its menu. */
+  transition: background-color 120ms ease-out, scale 120ms ease-out;
+}
+.tile-bar-chip:hover, .tile-bar:has(~ [data-menu='padding']:popover-open) .tile-bar-chip { background: color-mix(in oklch, var(--color-ink) 12%, var(--color-paper)); }
+.tile-bar-chip:active:not([data-scrubbing]) { scale: 0.96; }
+/* Always as wide as the longest values (the most is 30, so 29.5), so the bar never shifts as they change. */
+.tile-bar-chip > span { display: grid; text-align: start; white-space: nowrap; }
+.tile-bar-chip > span::before { content: '29.5, 29.5, 29.5, 29.5'; height: 0; visibility: hidden; }
+/* The text panel's dropdowns are outlined; its value fields keep the inset fill. */
+.panel-select {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-width: 0; height: 36px;
+  padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink);
+  font-size: var(--text-md); box-shadow: inset 0 0 0 1px var(--line); appearance: none; cursor: pointer; transition: background-color 120ms ease-out;
+}
+.panel-select:hover { background: var(--fill-hover); }
+.panel-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel-select svg { flex: none; }
+.weight-select { position: relative; min-width: 0; }
+.weight-select svg { position: absolute; right: var(--space-3); top: 11px; pointer-events: none; }
+.font-search { width: 100%; height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: var(--fill-inset); font-size: var(--text-md); }
+.font-list { display: grid; max-height: min(320px, 50svh); margin: 0 calc(var(--space-2) * -1); overflow-y: auto; overscroll-behavior: contain; }
+.font-option { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); cursor: pointer; }
+.font-option[data-active='true'] { background: var(--fill-hover); }
+.tile-size { display: flex; min-width: 0; }
+.tile-size > input { flex: 1; min-width: 0; padding: 0 0 0 var(--space-3); border: 0; background: none; color: inherit; font: inherit; outline: none; }
+.tile-size:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.tile-size-presets { position: relative; display: grid; place-items: center; width: 36px; border-inline-start: 1px solid var(--color-paper); }
+.tile-size-presets select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.tile-size-presets:hover { background: var(--fill-hover); border-start-end-radius: inherit; border-end-end-radius: inherit; }
+
+/* Under the app's actions (the header is 68px tall), lined up with their right edge, and never over the bar. */
+.text-panel {
+  position: fixed; inset: 76px var(--space-5) auto auto; margin: 0; border: 0; color: inherit; cursor: default;
+  width: 264px; max-height: calc(100svh - 76px - 76px); overflow-y: auto; overscroll-behavior: contain;
+  display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-paper); box-shadow: var(--shadow-raised); transition: opacity 120ms ease-out;
+}
+@starting-style { .text-panel { opacity: 0; } }
+.text-panel h2 { font-size: var(--text-md); font-weight: var(--weight-medium); }
+.text-panel-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.text-panel-field { display: grid; gap: var(--space-1); }
+.text-panel-field > span:first-child { font-size: var(--text-sm); color: var(--color-muted); }
+.text-panel .scrub-number input { flex: 1; min-width: 0; width: 100%; text-align: start; }
+.text-panel .scrub-number { gap: var(--space-2); }
+
+/* Opens below the control that opened it, lined up with one of its edges (placeBelow sets the anchor); the clamp keeps it all on screen. */
+.tile-popover {
+  --popover-width: 200px;
+  --popover-inset: 17px; /* Border and padding: hangs the popover left by this much, so its contents share the control's left edge. */
+  position: fixed; inset: auto; margin: 0; width: var(--popover-width); padding: var(--space-4);
+  left: clamp(var(--space-2), calc(var(--anchor-left) - var(--popover-inset)), calc(100vw - var(--space-2) - var(--popover-width))); top: var(--anchor-top); bottom: var(--anchor-bottom);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--color-paper); color: var(--color-ink);
+  box-shadow: var(--shadow-raised); font-size: var(--text-md); transform-origin: 0 0;
+}
+.tile-popover[data-side='above'] { transform-origin: 0 100%; }
+.tile-popover[data-menu='fonts'] { --popover-inset: 0px; --popover-width: 232px; /* The text panel's inner width. */ gap: var(--space-2); padding: var(--space-3); }
+.tile-popover[data-menu='fonts']:popover-open { gap: var(--space-2); }
+.tile-popover:is([data-menu='image'], [data-menu='book']) { --popover-width: 176px; /* At most; it hugs its labels. */ width: max-content; padding: var(--space-1); }
+.tile-popover:is([data-menu='image'], [data-menu='book']):popover-open { gap: 0; }
+/* Its button ends the header's bar, so it hangs from the bar's right edge, clear of the bar's own padding. */
+.tile-popover[data-menu='book'] { left: auto; right: var(--space-5); margin-top: var(--space-2); transform-origin: 100% 0; }
+.tile-popover[data-menu='padding'] { padding-top: var(--space-2); }
+.tile-popover[data-menu='padding']:popover-open { gap: var(--space-2); }
+/* Only while open: a display here would override the browser's display: none for a closed popover.
+   The transition lives on the open state alone, so opening grows out of the corner and closing is instant. */
+.tile-popover:popover-open {
+  display: grid; gap: var(--space-4);
+  transition: opacity 160ms ease-out, scale 200ms cubic-bezier(0.2, 0, 0, 1), display 160ms allow-discrete, overlay 160ms allow-discrete;
+}
+@starting-style { .tile-popover:popover-open { opacity: 0; scale: 0.9; } }
+.tile-popover h2 { font-size: var(--text-md); font-weight: var(--weight-medium); }
+.tile-menu-item {
+  display: flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 var(--space-3); border: 0; border-radius: calc(var(--radius-lg) - var(--space-1));
+  background: transparent; font-weight: var(--weight-medium); text-align: start; cursor: pointer; transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.tile-menu-item:disabled { opacity: 0.4; cursor: default; }
+.tile-menu-item:hover:not(:disabled) { background: var(--fill-hover); }
+.tile-menu-item[data-danger]:hover:not(:disabled) { background: var(--danger-soft); color: var(--color-danger); }
+.tile-menu-item:focus-visible { outline-offset: -2px; }
+
+.tile-panel-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.tile-panel-hint { font-size: var(--text-sm); color: var(--color-muted); text-wrap: pretty; }
+
+.tile-segmented { display: flex; padding: 2px; gap: 2px; border-radius: var(--radius-control); background: var(--fill-inset); box-shadow: inset 0 0 0 0.5px var(--stroke-button); }
+.tile-segmented button {
+  flex: 1; display: grid; place-items: center; height: 32px; border: 0; border-radius: calc(var(--radius-control) - 2px);
+  background: transparent; color: var(--color-ink); cursor: pointer; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  transition-property: background-color, scale; transition-duration: 120ms; transition-timing-function: ease-out;
+}
+.tile-segmented button:active { scale: 0.96; }
+.tile-segmented button:hover { background: var(--fill-hover); }
+.tile-segmented button[aria-checked='true'] { background: var(--color-paper); box-shadow: 0 1px 2px color-mix(in oklch, var(--color-ink) 16%, transparent); }
+.tile-color { display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-1) var(--space-3); }
+.tile-color [type='color'] { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius-control-small); background: none; appearance: none; cursor: pointer; }
+.tile-color ::-webkit-color-swatch-wrapper { padding: 0; }
+/* The colour fills the swatch; its hairline keeps pale colours visible. */
+.tile-color ::-webkit-color-swatch { border: 1px solid var(--line); border-radius: var(--radius-control-small); }
+.tile-color ::-moz-color-swatch { border: 1px solid var(--line); border-radius: var(--radius-control-small); }
+.tile-color [type='text'] { flex: 1; min-width: 0; align-self: stretch; padding: 0; border: 0; background: none; outline: none; }
+.tile-color:has([type='text']:focus) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Box-model style control: a band per side with its value on top. Bands split along the diagonals, like the drag zones. */
+.padding-box {
+  /* Grayscale and high contrast: grey bands round a white middle; the band being dragged and its values turn dark. */
+  --band: color-mix(in oklch, var(--color-ink) 12%, var(--color-paper));
+  --band-active: color-mix(in oklch, var(--color-ink) 34%, var(--color-paper));
+  --band-width: 32px;
+  position: relative; display: grid; place-items: center; width: 100%; height: 122px;
+  border: var(--band-width) solid var(--band); border-radius: var(--radius-lg); background: var(--band);
+  user-select: none; touch-action: none; transition: border-color 120ms ease-out;
+}
+/* Hovering a band casts a soft shadow into the white middle along that side (dragging also darkens the pair that moves). */
+.padding-box { --shadow-in: color-mix(in oklch, var(--color-ink) 18%, transparent); }
+.padding-box:is([data-hover-side='top'], [data-dragging='top'])::before { box-shadow: inset 0 8px 8px -8px var(--shadow-in); }
+.padding-box:is([data-hover-side='bottom'], [data-dragging='bottom'])::before { box-shadow: inset 0 -8px 8px -8px var(--shadow-in); }
+.padding-box:is([data-hover-side='left'], [data-dragging='left'])::before { box-shadow: inset 8px 0 8px -8px var(--shadow-in); }
+.padding-box:is([data-hover-side='right'], [data-dragging='right'])::before { box-shadow: inset -8px 0 8px -8px var(--shadow-in); }
+.padding-box[data-dragging] input { cursor: inherit; }
+/* The area inside the padding, rounded by the Corners value (set inline). */
+.padding-box::before { content: ''; position: absolute; inset: 0; border-radius: var(--inner-radius, 0); background: var(--color-paper); transition: box-shadow 120ms ease-out; }
+/* Carries each band's colour on under the rounded corners, split along the same diagonals. As wide as the largest corner (MAX_RADIUS_MM). */
+.padding-box { isolation: isolate; }
+.padding-box::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 24px solid; border-color: inherit; }
+.padding-box-summary { position: relative; color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.padding-box input {
+  position: absolute; width: 26px; height: 20px; padding: 0; translate: -50% -50%;
+  border: 0; border-radius: var(--radius-sm); background: var(--color-paper); color: var(--color-ink); text-align: center;
+  box-shadow: 0 0 0 1px var(--band-active); font-size: var(--text-sm); font-variant-numeric: tabular-nums; appearance: textfield; cursor: text;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+.padding-box input::-webkit-inner-spin-button, .padding-box input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.padding-box input:focus { cursor: text; }
+/* Each value sits in the middle of its band. */
+.padding-box [data-side='top'] { left: 50%; top: calc(var(--band-width) / -2); }
+.padding-box [data-side='bottom'] { left: 50%; top: calc(100% + var(--band-width) / 2); }
+.padding-box [data-side='left'] { left: calc(var(--band-width) / -2); top: 50%; }
+.padding-box [data-side='right'] { left: calc(100% + var(--band-width) / 2); top: 50%; }
+.padding-box input:focus-visible { outline-color: var(--color-ink); }
+.panel-icon-button {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: var(--radius-control-small); background: transparent; color: var(--color-muted); cursor: pointer;
+  box-shadow: inset 0 0 0 0.5px var(--stroke-button); transition-property: background-color, color, scale; transition-duration: 120ms;
+}
+[data-menu='padding'] .panel-icon-button { box-shadow: none; margin-inline-end: -7px; } /* The icon, not its hover area, meets the edge below. */
+.panel-icon-button:hover:not(:disabled) { background: var(--fill-hover); color: var(--color-ink); }
+.panel-icon-button:active:not(:disabled) { scale: 0.96; }
+.panel-icon-button:disabled { opacity: 0.4; cursor: default; }
+
+/* Corner radius field: drags sideways like a slider until it has focus, then types like a text field. */
+.scrub-number {
+  display: flex; align-items: center; gap: var(--space-1); padding-inline: var(--space-2) var(--space-3);
+  cursor: ew-resize; user-select: none; touch-action: none; transition: background-color 120ms ease-out;
+}
+.scrub-number > span { color: var(--color-muted); }
+.scrub-number:hover, .scrub-number[data-scrubbing] { background: color-mix(in oklch, var(--color-ink) 12%, var(--color-paper)); }
+.scrub-number:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.scrub-number input {
+  width: 3ch; padding: 0; border: 0; background: none; color: var(--color-ink); text-align: right;
+  font: inherit; cursor: inherit; outline: none;
+}
+.scrub-number input:focus { cursor: text; }
+
+/* Hovering a band tints it and shows which way it drags; dragging tints both bands that move. */
+.padding-box[data-hover-side='top'], .padding-box[data-hover-side='bottom'] { cursor: ns-resize; }
+.padding-box[data-hover-side='left'], .padding-box[data-hover-side='right'] { cursor: ew-resize; }
+.padding-box:is([data-dragging='top'], [data-dragging='bottom']) { border-top-color: var(--band-active); }
+.padding-box:is([data-dragging='top'], [data-dragging='bottom']) { border-bottom-color: var(--band-active); }
+.padding-box:is([data-dragging='left'], [data-dragging='right']) { border-left-color: var(--band-active); }
+.padding-box:is([data-dragging='left'], [data-dragging='right']) { border-right-color: var(--band-active); }
+.padding-box[data-hover-side='top'] [data-side='top'], .padding-box[data-hover-side='bottom'] [data-side='bottom'],
+.padding-box[data-hover-side='left'] [data-side='left'], .padding-box[data-hover-side='right'] [data-side='right'],
+.padding-box:is([data-dragging='top'], [data-dragging='bottom']) :is([data-side='top'], [data-side='bottom']),
+.padding-box:is([data-dragging='left'], [data-dragging='right']) :is([data-side='left'], [data-side='right']) {
+  background: var(--color-ink); color: var(--color-paper); box-shadow: none;
+}
+
+/* ---- Toolbar ---- */
+
+.toolbar {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3);
+  min-height: 76px; padding: var(--space-3) var(--space-5) var(--space-5); font-size: var(--text-md);
+}
+/* The page editor's bar. It is taller than a button, so the padding shrinks to keep the footer's height, and the stage never resizes. */
+.toolbar[data-editing='true'] { padding-block: var(--space-2) var(--space-4); }
+.toolbar-editor { max-width: 100%; }
+.toolbar-editor:empty { display: none; }
+/* Where the book is open: a row of ticks with the current one taller and dark. Each jumps to its pages. */
+.page-ticks { display: flex; height: 36px; touch-action: pinch-zoom; cursor: grab; } /* Dragging along it scrubs through the book. */
+.page-ticks:active { cursor: grabbing; }
+/* The buttons touch, so there are no dead gaps between the thin ticks. */
+.page-ticks button { display: grid; place-items: center; width: 18px; height: 36px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; cursor: inherit; }
+.page-ticks button::before {
+  content: ''; width: 2px; height: 24px; border-radius: 1px; background: color-mix(in oklch, var(--color-ink) 28%, transparent);
+  transition-property: height, background-color; transition-duration: 160ms; transition-timing-function: ease-out;
+}
+@media (hover: hover) { .page-ticks button:not([aria-current]):hover::before { height: 30px; background: color-mix(in oklch, var(--color-ink) 70%, transparent); } }
+.page-ticks button[aria-current]::before { height: 36px; background: var(--color-ink); }
+@media (pointer: coarse) { .page-ticks button { width: 28px; } }
+.hint { color: var(--color-muted); text-align: center; text-wrap: pretty; }
+/* Floats above the toolbar so showing it never resizes the stage. Ink with an icon: the message does not rely on colour. */
+.error {
+  position: absolute; z-index: 2; bottom: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - var(--space-5) * 2);
+  display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md); background: var(--color-paper); box-shadow: var(--shadow-raised); text-wrap: pretty;
+}
+/* In the sheet view the footer is empty: sit there, clear of the flip button. */
+.toolbar:not([data-editing='true'], :has(.page-ticks, .hint)) .error { bottom: var(--space-4); }
+.error svg { flex: none; }
+.notice:empty { padding: 0; box-shadow: none; } /* Stays in the tree so the status is announced when it fills. */
+.notice { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.toolbar .notice .button { height: 28px; padding-inline: var(--space-2); }
+/* The underline sits level with the bottom edge of the editor's bar. Wide screens only: on narrow ones the toolbar needs the corner. */
+.credit {
+  position: fixed; right: var(--space-5); bottom: 11px; padding-block: var(--space-1);
+  color: var(--color-muted); font-size: var(--text-md); text-decoration: underline; text-underline-offset: 2px; transition: color 120ms ease-out;
+}
+.credit:hover { color: var(--color-ink); }
+@media (max-width: 860px) { .credit { display: none; } }
+.spin { animation: spin 900ms linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---- Narrow screens ---- */
+
+/* Upright phones and tablets: no room beside the page, so the text panel sits just above the bar, and the page moves up to clear it. */
+@media (max-width: 860px) and (orientation: portrait) {
+  .app { --bar-overlap: 0px; } /* How far the bar reaches up over the stage. */
+  .text-panel {
+    inset: auto var(--space-2) calc(76px + var(--bar-overlap)); width: auto; padding: var(--space-3); gap: var(--space-2);
+    /* Ends below the page at its highest: 68px of header, 40px above the page, 8px between them. */
+    max-height: calc(100svh - 68px - 40px - var(--page-height) - var(--space-2) - 76px - var(--bar-overlap));
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+  }
+  /* Packed into four rows, so all of it fits on most phones. Each control still has its name for screen readers. */
+  .text-panel > .tile-panel-row, .text-panel > .text-panel-pair:not(:has(.text-panel-field)), .text-panel > .text-panel-field:has(.tile-color) { display: contents; }
+  .text-panel h2, .text-panel-field > span:first-child { display: none; }
+  .text-panel > .tile-panel-row .panel-icon-button { grid-area: 1 / 3; justify-self: end; align-self: center; }
+  .text-panel > .panel-select { grid-area: 1 / 1 / 2 / 4; width: calc(100% - 28px - var(--space-2)); }
+  .text-panel > :is(.text-panel-pair, .text-panel-field):not(:has(.tile-color)) { grid-column: 1 / -1; }
+  .text-panel .tile-color { grid-row: 2; grid-column: 3; }
+  .text-panel .weight-select { grid-row: 2; grid-column: 1; }
+  .text-panel .weight-select select { padding-inline: var(--space-2) var(--space-5); text-overflow: ellipsis; }
+  .text-panel .weight-select svg { right: var(--space-2); }
+  .text-panel .tile-size { grid-row: 2; grid-column: 2; }
+  .text-panel .tile-size-presets { width: 28px; }
+  .tile-strip-track {
+    --half-stage: calc((100svh - 144px) / 2);
+    translate: 0 calc(-1 * clamp(0px, 50% + 216px + var(--bar-overlap) - var(--half-stage), max(0px, var(--half-stage) - 50% - 40px)));
+  }
+  /* The panel is in the way at the bottom. */
+  .toolbar[data-editing='true'] .error { position: fixed; top: 72px; bottom: auto; }
+}
+
+/* The bar takes two rows, growing up over the stage so the footer keeps its height. */
+@media (max-width: 620px) and (orientation: portrait) {
+  .app { --bar-overlap: 44px; }
+  .tile-bar { flex-wrap: wrap; justify-content: space-between; width: calc(100vw - var(--space-4) * 2); height: 96px; margin-top: -44px; overflow: visible; }
+  .tile-bar .tile-bar-chip { flex: 1 0 calc(100% - 48px - var(--space-2)); }
+  .tile-bar .scrub-number { flex: 1; }
+  .tile-bar-divider { display: none; }
+}
+@media (max-width: 359px) { .tile-bar { column-gap: var(--space-1); } } /* Keeps Redo on the second row at 320px. */
+@media (max-width: 620px) and (orientation: landscape) { .tile-bar { gap: var(--space-1); } .toolbar { padding-inline: var(--space-4); } }
+
+@media (max-width: 720px) {
+  .view-toggle { width: 36px; min-width: 0; padding: 0; }
+  .view-toggle span { display: none; } /* The button's aria-label still names it. */
+}
+
+@media (max-width: 560px) {
+  .app-header { gap: var(--space-2); padding-inline: var(--space-4); }
+  .tile-popover[data-menu='book'] { right: var(--space-4); }
+  .app-actions .button-primary { padding-inline: var(--space-2); } /* Fits down to 320px. */
+  .toolbar { padding-inline: var(--space-4); }
+}
+
+/* iPhones zoom the whole page into a field whose text is smaller than this. */
+@media (pointer: coarse) {
+  .app :is(input, select) { font-size: 1rem; }
+  .padding-box input { width: 38px; height: 24px; }
+}
+
+/* High-contrast mode replaces backgrounds and drops shadows, which these states are made of. */
+@media (forced-colors: active) {
+  .page-ticks button::before { forced-color-adjust: none; background: CanvasText; }
+  .page-ticks button[aria-current]::before { width: 4px; background: Highlight; }
+  .tile-segmented button[aria-checked='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0ms !important; }
+  .spin { animation: none; }
+}

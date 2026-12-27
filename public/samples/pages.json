@@ -1,0 +1,439 @@
+[
+  {
+    "padding": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "content": "cdmx",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0718954248366013,
+        "color": "#1d1d20",
+        "align": "right",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "x": 0.7183711946494465,
+        "y": 0.03045404750922509,
+        "width": 0.2547826337638377
+      },
+      {
+        "content": "mar 2026",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0392156862745098,
+        "color": "#1d1d20",
+        "align": "right",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "x": 0.5916264990774908,
+        "y": 0.11493347080529627,
+        "width": 0.3883735009225092
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": -0.31289639068265684,
+        "y": 8.673617379884035e-19,
+        "width": 1,
+        "height": 0.6470588235294118
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "425dc468859e.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "8156c54a7af6.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0392156862745098,
+        "color": "#1d1d20",
+        "align": "right",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "content": "pico de aguila!",
+        "x": 0.6414495994412815,
+        "y": "top",
+        "width": 0.2659149211701126
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860586,
+        "width": 0.4758005933445596,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "cd2fd9c8d01c.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.046317739694302924,
+      "right": 0.046317739694302924,
+      "bottom": 0.046317739694302924,
+      "left": 0.046317739694302924
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0392156862745098,
+        "color": "#1d1d20",
+        "align": "right",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "content": "outskirts of the city",
+        "x": 0.597419091903112,
+        "y": "bottom",
+        "width": 0.356263168402585
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": 0,
+        "y": -0.19372435686600672,
+        "width": 0.7427228719423455,
+        "height": 0.6586066493462961
+      },
+      "focusX": 0.5,
+      "focusY": 0.23015503136140425,
+      "file": "bb316642c031.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0,
+      "right": 0.09263547938860585,
+      "bottom": 0,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 4.336808689942018e-17,
+        "width": 0.8147290412227883,
+        "height": 0.6470588235294118
+      },
+      "focusX": 0.5,
+      "focusY": 0.3423922474016077,
+      "file": "16fdcc79e681.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.0926354793886058,
+        "y": 0.09263547938860582,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.6103711802530571,
+      "file": "8b23115b7ac8.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.046317739694302924,
+      "right": 0.27790643816581756,
+      "bottom": 0.046317739694302924,
+      "left": 0.27790643816581756
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.27790643816581756,
+        "y": 0.04631773969430295,
+        "width": 0.4737954613662408,
+        "height": 0.5544233441408059
+      },
+      "focusX": 0.5,
+      "focusY": 0.4993306641097159,
+      "file": "1b5412ba8dba.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "8d951593c61e.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "a2b3a34a35f8.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.046317739694302924,
+      "right": 0.09263547938860585,
+      "bottom": 0.046317739694302924,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "content": "hey halfway through, enjoy these serious gents",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0392156862745098,
+        "color": "#1d1d20",
+        "align": "center",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "x": 0.17410838351088467,
+        "y": "bottom",
+        "width": 0.6517832329782307
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": 0.0926354793886058,
+        "y": 0.046317739694302924,
+        "width": 0.8147290412227883,
+        "height": 0.42558658477065037
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "3636bd6c1602.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "18a3d5579f21.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "f5aa305508fe.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.046317739694302924,
+      "right": 0.046317739694302924,
+      "bottom": 0.050949513663733216,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "content": "grinded for this view",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.0392156862745098,
+        "color": "#1d1d20",
+        "align": "left",
+        "letterSpacing": 0,
+        "lineHeight": 1.1,
+        "x": 0.09263547938860585,
+        "y": "bottom",
+        "width": 0.2627102337742633
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": 0.39343603734859134,
+        "y": 0.046317739694302994,
+        "width": 0.5602462229571057,
+        "height": 0.5497915701713756
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "4f6dea15fa80.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "content": "anddd one last squad photo",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.09,
+        "color": "#1d1d20",
+        "align": "center",
+        "letterSpacing": 0,
+        "lineHeight": 1.1,
+        "x": 0.17410838351088462,
+        "y": "middle",
+        "width": 0.6517832329782307
+      }
+    ],
+    "image": null
+  },
+  {
+    "padding": {
+      "top": 0.09263547938860585,
+      "right": 0.09263547938860585,
+      "bottom": 0.09263547938860585,
+      "left": 0.09263547938860585
+    },
+    "radius": 0,
+    "texts": [],
+    "image": {
+      "frame": {
+        "x": 0.09263547938860585,
+        "y": 0.09263547938860585,
+        "width": 0.8147290412227883,
+        "height": 0.46178786475220013
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "39681a9575a3.webp"
+    }
+  },
+  {
+    "padding": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "radius": 0,
+    "texts": [
+      {
+        "content": "cdmx cdmx cdmx cdmx",
+        "fontFamily": "Nunito",
+        "fontWeight": 500,
+        "fontSize": 0.05882352941176471,
+        "color": "#1d1d20",
+        "align": "center",
+        "letterSpacing": 0,
+        "lineHeight": 1.2,
+        "x": 0,
+        "y": 0.5573229652792852,
+        "width": 0.6845000226461274
+      }
+    ],
+    "image": {
+      "frame": {
+        "x": 0.6855468749999999,
+        "y": -1.54227759036063e-17,
+        "width": 1,
+        "height": 0.6470588235294118
+      },
+      "focusX": 0.5,
+      "focusY": 0.5,
+      "file": "425dc468859e.webp"
+    }
+  }
+]
