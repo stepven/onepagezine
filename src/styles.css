@@ -29,7 +29,10 @@
   --weight-bold: 700;
 
   /* Colour: every pair below passes WCAG AA 4.5:1 against surface and paper */
-  --color-surface: oklch(97.315% 0.00011 271.152);
+  --color-surface: oklch(94% 0.005 249);
+  /* The book view's background leans towards the colour of the open pages (spreadTint.ts): how far, and how much lighter it gets. */
+  --tint-intensity: 0.004;
+  --tint-lightness: 0.005;
   --color-paper: oklch(100% 0.00011 271.152);
   --color-ink: oklch(0.22 0.006 286);
   --color-muted: oklch(46.718% 0.00697 264.557);
@@ -84,7 +87,8 @@ button, input, select { font: inherit; color: inherit; -webkit-tap-highlight-col
   clip-path: inset(50%); white-space: nowrap;
 }
 
-.app { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100svh; } /* minmax: a wide editor bar scrolls instead of widening the page. */
+/* In the book view the background takes a hint of the open pages' colour (spreadTint.ts). */
+.app { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100svh; transition: background-color 1s ease-out; } /* minmax: a wide editor bar scrolls instead of widening the page. */
 
 /* Shown instead of the app when the browser has no WebGL. */
 .unavailable { display: grid; align-content: center; justify-items: center; gap: var(--space-2); min-height: 100svh; padding: var(--space-5); text-align: center; text-wrap: balance; }

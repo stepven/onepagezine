@@ -5,6 +5,7 @@ import { CELL_COUNT, CELLS_IN_READING_ORDER, LEAF_COUNT, cellNumbersOnSheetSide,
 import { downloadSheetPdf } from './exportSheet.ts';
 import { PaperScene, type PaperSceneState } from './PaperScene.ts';
 import type { SamplePage } from './SaveSamplesButton.tsx';
+import { tintedBackground } from './spreadTint.ts';
 import { TileEditor, openPopover, placeBelow } from './TileEditor.tsx';
 import { EMPTY_TILE, FontLoadError, contentArea, drawTile, isTileEmpty, loadTextFonts, type TileDesign } from './tileDesign.ts';
 
@@ -411,6 +412,7 @@ export function App() {
   return (
     <main
       className="app"
+      style={{ backgroundColor: mode === 'book' ? tintedBackground(openCells(leavesTurned).map(cell => designs[cell - 1])) : undefined }}
       onDragOver={event => {
         event.preventDefault();
         if (event.dataTransfer.types.includes('Files')) setCellUnderDraggedFile(cellUnder(event) || (isInFocusView ? editingCell : 0));

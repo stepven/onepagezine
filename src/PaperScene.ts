@@ -283,6 +283,7 @@ export class PaperScene {
     const still = document.createElement('canvas');
     still.width = this.canvas.width;
     still.height = this.canvas.height;
+    still.style.cssText = this.canvas.style.cssText; // The same place on the page.
     still.getContext('2d')!.drawImage(this.canvas, 0, 0);
     return still;
   }
@@ -410,12 +411,17 @@ export class PaperScene {
   }
 
   private resize() {
-    const { width, height } = this.stage.getBoundingClientRect();
+    const { width, height, top } = this.stage.getBoundingClientRect();
     if (!width || !height) return;
-    this.camera.aspect = width / height;
     this.stageHeight = height;
     this.stageWidth = width;
-    this.renderer.setSize(width, height, false);
+    // The picture runs on behind the header and footer, so a page lifted past the stage isn't cut off.
+    // The camera still frames the stage alone (this sets its aspect too).
+    const app = this.stage.parentElement!.getBoundingClientRect();
+    const above = top - app.top, canvasHeight = app.height;
+    this.camera.setViewOffset(width, height, 0, -above, width, canvasHeight);
+    this.renderer.setSize(width, canvasHeight, false);
+    Object.assign(this.canvas.style, { top: `${-above}px`, height: `${canvasHeight}px` });
     if (this.focus) this.updateFocusTarget();
     else if (this.mode !== 'assembling') this.viewHeight = this.viewHeightFor(this.mode);
     this.applyCamera();
